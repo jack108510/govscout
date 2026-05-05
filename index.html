@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GovScout — Best Federal Contract Deals</title>
+<style>
+:root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a28;--border:#2a2a3a;--text:#e8e8f0;--dim:#8888a0;--green:#22c55e;--gold:#fbbf24;--blue:#3b82f6;--red:#ef4444}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--border);background:var(--surface)}
+.nav-logo{font-size:22px;font-weight:900;letter-spacing:2px}.nav-logo span{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--dim)}
+.nav-date{color:var(--gold);font-weight:600}
+.container{max-width:1200px;margin:0 auto;padding:24px 32px}
+.hero{text-align:center;padding:40px 20px 30px}
+.hero h2{font-size:28px;font-weight:900;margin-bottom:8px}.hero h2 span{color:var(--green)}
+.hero p{color:var(--dim);font-size:15px}
+.stats{display:flex;justify-content:center;gap:32px;margin:24px 0}
+.stat{text-align:center}.stat-num{font-size:32px;font-weight:900;color:var(--green)}.stat-label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.deal{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px;transition:border-color .2s}
+.deal:hover{border-color:var(--green)}
+.deal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.deal-rank{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;font-size:18px;font-weight:900;margin-right:16px;flex-shrink:0}
+.rank-1{background:rgba(251,191,36,.15);color:var(--gold)}.rank-2{background:rgba(34,197,94,.15);color:var(--green)}.rank-3{background:rgba(59,130,246,.15);color:var(--blue)}
+.deal-info{flex:1}
+.deal-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.deal-meta{display:flex;gap:16px;font-size:13px;color:var(--dim);flex-wrap:wrap;margin-top:4px}
+.deal-score{text-align:center;padding:8px 16px;background:var(--surface2);border-radius:8px}
+.deal-score-num{font-size:22px;font-weight:900;color:var(--green)}.deal-score-label{font-size:10px;color:var(--dim);text-transform:uppercase}
+.deal-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:700px){.deal-grid{grid-template-columns:1fr}}
+.deal-metric{padding:12px;background:var(--surface2);border-radius:8px}
+.deal-metric-label{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.deal-metric-value{font-size:18px;font-weight:700;margin-top:2px}
+.deal-quote{background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(34,197,94,.02));border:1px solid rgba(34,197,94,.2);border-radius:10px;padding:16px;margin-top:12px}
+.deal-quote-title{font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.quote-rows{display:flex;gap:8px}
+.quote-option{flex:1;padding:10px;background:var(--surface2);border-radius:8px;text-align:center}
+.quote-option.rec{border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.05)}
+.quote-label{font-size:11px;color:var(--dim);margin-bottom:4px}
+.quote-price{font-size:16px;font-weight:800}
+.quote-margin{font-size:11px;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:4px}
+.margin-ok{background:rgba(34,197,94,.1);color:var(--green)}.margin-good{background:rgba(251,191,36,.1);color:var(--gold)}
+.suppliers{margin-top:12px}
+.supplier{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:6px;margin-top:6px;font-size:13px}
+.supplier-source{color:var(--dim);font-size:11px}
+.deal-link{display:inline-block;margin-top:12px;color:var(--green);font-size:13px;font-weight:600;text-decoration:none}
+.deal-link:hover{text-decoration:underline}
+.empty{text-align:center;padding:80px 20px;color:var(--dim)}
+.empty-icon{font-size:64px;margin-bottom:16px}
+.footer{text-align:center;padding:32px;color:var(--dim);font-size:12px;border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">GOV<span>SCOUT</span></div>
+  <div class="nav-right">
+    <span>Auto-curated federal contract deals</span>
+    <span class="nav-date" id="lastUpdate"></span>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h2>Today's Best <span>Contract Deals</span></h2>
+    <p>Automatically sourced from SAM.gov — scored, priced, and ready to bid</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="dealCount">-</div><div class="stat-label">Deals Found</div></div>
+      <div class="stat"><div class="stat-num" id="totalValue">-</div><div class="stat-label">Total Value</div></div>
+      <div class="stat"><div class="stat-num" id="avgMargin">-</div><div class="stat-label">Avg. Margin</div></div>
+    </div>
+  </div>
+
+  <div id="deals"></div>
+
+  <div class="footer">
+    GovScout by Wildrose Automations — Data from SAM.gov · Updated daily · <a href="https://sam.gov" style="color:var(--green)">SAM.gov</a>
+  </div>
+</div>
+
+<script>
+// Deal data injected by the build script
+const DEALS = DEAL_DATA_PLACEHOLDER;
+
+function renderDeals(deals) {
+  document.getElementById('lastUpdate').textContent = 'Updated ' + new Date().toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'});
+  
+  if (!deals || !deals.length) {
+    document.getElementById('deals').innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><h3>No deals found today</h3><p>Check back tomorrow — new opportunities are posted daily</p></div>';
+    return;
+  }
+
+  document.getElementById('dealCount').textContent = deals.length;
+  const total = deals.reduce((s,d) => s + (d.estimatedValue||0), 0);
+  document.getElementById('totalValue').textContent = '$' + (total >= 1000000 ? (total/1000000).toFixed(1)+'M' : total >= 1000 ? (total/1000).toFixed(0)+'K' : total);
+  const margins = deals.filter(d=>d.margin).map(d=>d.margin);
+  document.getElementById('avgMargin').textContent = margins.length ? Math.round(margins.reduce((a,b)=>a+b,0)/margins.length)+'%' : '-';
+
+  document.getElementById('deals').innerHTML = deals.map((d, i) => {
+    const rankClass = i < 3 ? `rank-${i+1}` : 'rank-1';
+    const daysLeft = d.deadline ? Math.ceil((new Date(d.deadline) - Date.now()) / 86400000) : null;
+    return `
+    <div class="deal">
+      <div class="deal-top">
+        <div style="display:flex;align-items:flex-start;">
+          <div class="deal-rank ${rankClass}">#${i+1}</div>
+          <div class="deal-info">
+            <div class="deal-title">${d.title}</div>
+            <div class="deal-meta">
+              <span>🏛 ${d.agency || 'Federal Agency'}</span>
+              ${d.estimatedValue ? `<span>💰 $${d.estimatedValue.toLocaleString()}</span>` : ''}
+              ${daysLeft !== null ? `<span>⏰ ${daysLeft > 0 ? daysLeft + ' days left' : 'Closing soon'}</span>` : ''}
+              ${d.naics ? `<span>NAICS ${d.naics}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="deal-score">
+          <div class="deal-score-num">${d.score}</div>
+          <div class="deal-score-label">Score</div>
+        </div>
+      </div>
+      ${d.description ? `<div style="font-size:13px;color:var(--dim);margin:8px 0 12px;padding:10px;background:var(--surface2);border-radius:6px;line-height:1.5;">${d.description.substring(0,400)}${d.description.length > 400 ? '...' : ''}</div>` : ''}
+      <div class="deal-grid">
+        <div class="deal-metric"><div class="deal-metric-label">Est. Value</div><div class="deal-metric-value" style="color:var(--gold)">${d.estimatedValue ? '$'+d.estimatedValue.toLocaleString() : 'TBD'}</div></div>
+        <div class="deal-metric"><div class="deal-metric-label">Cost/Unit</div><div class="deal-metric-value">$${(d.costPerUnit||0).toFixed(2)}</div></div>
+        <div class="deal-metric"><div class="deal-metric-label">Est. Profit</div><div class="deal-metric-value" style="color:var(--green)">$${(d.profit||0).toLocaleString()}</div></div>
+      </div>
+      ${d.quoteOptions ? `
+      <div class="deal-quote">
+        <div class="deal-quote-title">💰 Suggested Quote</div>
+        <div class="quote-rows">
+          ${d.quoteOptions.map((q,i) => `
+            <div class="quote-option ${i===1?'rec':''}">
+              <div class="quote-label">${['Conservative','Recommended ⭐','Aggressive'][i]}</div>
+              <div class="quote-price">$${q.price}/ea</div>
+              <div class="quote-margin ${i===1?'margin-good':'margin-ok'}">${q.margin}% margin</div>
+            </div>`).join('')}
+        </div>
+      </div>` : ''}
+      ${d.suppliers && d.suppliers.length ? `
+      <div class="suppliers">
+        <div style="font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">🏭 Suppliers</div>
+        ${d.suppliers.map(s => `
+          <div class="supplier">
+            <div><div>${s.name}</div><div class="supplier-source">${s.source}${s.moq ? ' · MOQ: '+s.moq : ''}</div></div>
+            <div style="font-weight:700">$${s.price.toFixed(2)}</div>
+          </div>`).join('')}
+      </div>` : ''}
+      ${d.link ? `<a class="deal-link" href="${d.link}" target="_blank">View on SAM.gov →</a>` : ''}
+    </div>`;
+  }).join('');
+}
+
+renderDeals(DEALS);
+</script>
+</body>
+</html>
